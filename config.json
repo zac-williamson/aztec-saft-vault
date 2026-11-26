@@ -1,3 +1,4 @@
 {
-  "nodeUrl": "https://aztec-testnet.drpc.org"
+  "nodeUrl": "https://aztec-testnet.drpc.org",
+  "ensRpcUrl": "https://eth.drpc.org"
 }
