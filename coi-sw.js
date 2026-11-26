@@ -1,7 +1,7 @@
 // Cross-origin isolation for hosts that cannot send headers (GitHub Pages): this service worker adds them to the
 // site's own responses, so bb.js can prove on several threads (SharedArrayBuffer). The page installs it only when it is
 // not isolated already (app/web/client.ts), and reloads once so it takes effect. Requests to other sites (the Aztec
-// node, the mailbox service) pass through untouched. The dApp relay pages keep their own rules: /connect stays
+// node, an L1 RPC) pass through untouched. The dApp relay pages keep their own rules: /connect stays
 // embeddable by any dApp, and bridge.html keeps the window that opened it.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
