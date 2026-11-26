@@ -1,0 +1,33 @@
+// Cross-origin isolation for hosts that cannot send headers (GitHub Pages): this service worker adds them to the
+// site's own responses, so bb.js can prove on several threads (SharedArrayBuffer). The page installs it only when it is
+// not isolated already (app/web/client.ts), and reloads once so it takes effect. Requests to other sites (the Aztec
+// node, the mailbox service) pass through untouched. The dApp relay pages keep their own rules: /connect stays
+// embeddable by any dApp, and bridge.html keeps the window that opened it.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.cache === 'only-if-cached' && request.mode !== 'same-origin') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  const scope = new URL(self.registration.scope).pathname;
+  const path = '/' + url.pathname.slice(scope.length);
+  const connect = path === '/connect' || path.startsWith('/connect/') || path === '/connect.html';
+  const bridge = path === '/bridge.html';
+  event.respondWith(
+    fetch(request).then(response => {
+      if (response.status === 0 || response.type === 'opaque') return response;
+      const headers = new Headers(response.headers);
+      if (connect) {
+        headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+        headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
+      } else if (!bridge) {
+        headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+        headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+        headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+      }
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }),
+  );
+});

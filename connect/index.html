@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The relay page fetches nothing: it talks to the wallet over a BroadcastChannel. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Aztec SAF-T Vault</title>
+    <script type="module" crossorigin src="/aztec-saft-vault/assets/connect-CMnwBHWX.js"></script>
+    <link rel="modulepreload" crossorigin href="/aztec-saft-vault/assets/styles-BuENXubj.js">
+    <link rel="stylesheet" crossorigin href="/aztec-saft-vault/assets/styles-COT20shw.css">
+  </head>
+  <body class="connect">
+    <div class="connect-card">
+      <div class="connect-brand">Aztec SAF-T Vault</div>
+      <div id="status" class="small">Looking for Aztec SAF-T Vault in this browser…</div>
+      <div><button id="connect" class="btn" hidden>Connect to Aztec SAF-T Vault</button></div>
+      <div class="small muted">Connections and transactions are approved in your Aztec SAF-T Vault tab, not here.</div>
+    </div>
+  </body>
+</html>
