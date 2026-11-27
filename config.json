@@ -1,4 +1,5 @@
 {
   "nodeUrl": "https://aztec-testnet.drpc.org",
-  "ensRpcUrl": "https://eth.drpc.org"
+  "ensRpcUrl": "https://eth.drpc.org",
+  "l1RpcUrl": "https://ethereum-sepolia-rpc.publicnode.com"
 }
