@@ -1,0 +1,1 @@
+import{D as s,A as e}from"./backend-CJUOOVY7.js";class c extends s{constructor(){super()}getInitializationFunctionAndArgs(){return Promise.resolve({constructorName:"constructor",constructorArgs:[]})}getAuthWitnessProvider(t){return new o}}class o{constructor(){}createAuthWit(t){return Promise.resolve(new e(t,[]))}}export{c as S};
