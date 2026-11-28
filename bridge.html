@@ -6,15 +6,17 @@
     <!-- The bridge window fetches nothing: it relays over a BroadcastChannel. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <title>Aztec SAF-T Vault · dApp connection</title>
-    <script type="module" crossorigin src="/aztec-saft-vault/assets/bridge-Cqwx98ac.js"></script>
-    <link rel="modulepreload" crossorigin href="/aztec-saft-vault/assets/styles-O-4v9Vci.js">
-    <link rel="stylesheet" crossorigin href="/aztec-saft-vault/assets/styles-k76imiZT.css">
+    <link rel="icon" type="image/svg+xml" href="/aztec-saft-vault/favicon.svg" />
+    <script type="module" crossorigin src="/aztec-saft-vault/assets/bridge-DR3LnQEj.js"></script>
+    <link rel="modulepreload" crossorigin href="/aztec-saft-vault/assets/index-PCFi6aQn.js">
+    <link rel="stylesheet" crossorigin href="/aztec-saft-vault/assets/index-B062YBvy.css">
+    <link rel="stylesheet" crossorigin href="/aztec-saft-vault/assets/relay-VOuTCIjo.css">
   </head>
-  <body class="connect">
-    <div class="connect-card">
-      <div class="connect-brand">Aztec SAF-T Vault</div>
-      <div id="status" class="small">Starting…</div>
-      <div class="small muted">This window relays for a dApp on another site. Keep it open while you use the dApp.</div>
-    </div>
+  <body>
+    <main class="card">
+      <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--primary)" /><stop offset="1" stop-color="var(--logo-end)" /></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#l)" /><circle cx="16" cy="16" r="8.2" fill="none" stroke="#fff" stroke-width="2.2" /><circle cx="16" cy="16" r="2.6" fill="#fff" /><path d="M16 7.8v3.2M16 21v3.2M7.8 16h3.2M21 16h3.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /></svg> Aztec SAF-T Vault</div>
+      <p id="status" class="status">Starting…</p>
+      <p class="note">This window relays for a dApp on another site. Keep it open while you use the dApp.</p>
+    </main>
   </body>
 </html>

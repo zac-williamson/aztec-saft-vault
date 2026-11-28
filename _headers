@@ -1,9 +1,10 @@
 # Headers for static hosts that read this file (Cloudflare Pages; Netlify reads the same format but cannot remove a
 # header, so there use per-path rules instead). scripts/serve-static.ts sends the same ones.
-# The wallet's pages are cross-origin isolated (bb.js proves on several threads) and never framed.
+# The wallet's pages are cross-origin isolated (bb.js proves on several threads) and never framed. Document-Isolation-Policy
+# isolates the page without cutting it off from wallet pop-ups and frames (Trezor Connect, Coinbase, WalletConnect's
+# verify page); browsers without it (Firefox, Safari) get COOP and COEP from the site's service worker (coi-sw.js).
 /*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
+  Document-Isolation-Policy: isolate-and-credentialless
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
   X-Content-Type-Options: nosniff
