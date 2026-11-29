@@ -12,8 +12,11 @@
 const chromium = (self.navigator.userAgentData?.brands ?? []).find(b => b.brand === 'Chromium');
 const DOCUMENT_ISOLATION = !!chromium && Number(chromium.version) >= 137 && self.navigator.userAgentData?.mobile === false;
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+// A new version of this worker waits until no page of the site is open: it neither skips waiting nor claims pages. A
+// page keeps the headers it was served with, and so do the workers it starts later (the wallet's database, bb.js's
+// threads): Chrome refuses to start a worker whose headers its page's policy does not allow, so a version that took
+// over an open page with other headers (Document-Isolation-Policy after COOP and COEP, say) would break it. The first
+// visit needs no claim either: the page reloads once this worker is active (app/web/client.ts).
 
 self.addEventListener('fetch', event => {
   const request = event.request;
