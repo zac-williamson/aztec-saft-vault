@@ -2,30 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- Only the site's own scripts run here (and WebAssembly, for the wallet when it runs in the page). The Aztec node
-         is the one the site's config.json (or Settings → Environment variables) names, so any address may be fetched,
-         WalletConnect's relay included (wss:), and Trezor Suite on this computer (ws://127.0.0.1:21335). Frames: WalletConnect's verify page and Trezor Connect / Suite. Wallet icons are
-         image data URLs. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src * data: blob: wss: ws://127.0.0.1:21335; frame-src https://verify.walletconnect.org https://verify.walletconnect.com https://connect.trezor.io https://suite.trezor.io; object-src 'none'; base-uri 'none'; form-action 'none'" />
-    <meta name="theme-color" content="#F4F4F7" />
-    <meta name="description" content="Multi-signature vaults whose balances, signers and transactions stay private, on Aztec." />
-    <link rel="icon" type="image/svg+xml" href="/aztec-saft-vault/favicon.svg" />
-    <link rel="apple-touch-icon" href="/aztec-saft-vault/icon.png" />
-    <title>Aztec SAF-T Vault</title>
-    <style>
-      html, body { margin: 0; background: #f4f4f7; }
-      @media (prefers-color-scheme: dark) { html, body { background: #0b0c10; } }
-      #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-      #boot svg { width: 56px; height: 56px; animation: boot 1.8s ease-in-out infinite; }
-      @keyframes boot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.94); opacity: 0.85; } }
-    </style>
-    <script type="module" crossorigin src="/aztec-saft-vault/assets/main-COYLzB4g.js"></script>
-    <link rel="modulepreload" crossorigin href="/aztec-saft-vault/assets/index-PCFi6aQn.js">
-    <link rel="stylesheet" crossorigin href="/aztec-saft-vault/assets/index-B062YBvy.css">
-    <link rel="stylesheet" crossorigin href="/aztec-saft-vault/assets/main-CJz-fhCO.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aztec SAF-T Vault has moved</title>
+    <link rel="canonical" href="https://aztec-saft-vault.vercel.app/" />
+    <script>
+      // Aztec SAF-T Vault moved to https://aztec-saft-vault.vercel.app, whose host isolates every page itself. This page
+      // forgets the service worker the old site installed here, then opens the same page there.
+      (function () {
+        var path = location.pathname.replace(/^\/aztec-saft-vault/, '') || '/';
+        var target = 'https://aztec-saft-vault.vercel.app' + path + location.search + location.hash;
+        var go = function () { location.replace(target); };
+        var sw = navigator.serviceWorker;
+        if (!sw || !sw.getRegistrations) return go();
+        sw.getRegistrations()
+          .then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+          .then(go, go);
+      })();
+    </script>
+    <style>body{font:16px system-ui,sans-serif;background:#0f1013;color:#e8e8ec;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#a79bff}</style>
   </head>
   <body>
-    <div id="app"><div id="boot" class="loading"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5340E6"/><stop offset="1" stop-color="#2B1FA6"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#g)"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="2.6" fill="#fff"/><path d="M16 7.8v3.2M16 21v3.2M7.8 16h3.2M21 16h3.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div></div>
+    <p>Aztec SAF-T Vault is now at <a href="https://aztec-saft-vault.vercel.app/">aztec-saft-vault.vercel.app</a>.</p>
   </body>
 </html>
